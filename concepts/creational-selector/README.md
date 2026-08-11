@@ -2,7 +2,7 @@
 
 > Singleton, simple factory, factory method, abstract factory and builder — in one run, so you can compare.
 
-**Difficulty** ★☆☆ · **6 files** · **20 types** · compiles and runs on JDK 25
+**Difficulty** ★☆☆ · **6 files** · **20 types** · compiles and runs on JDK 25 · **Patterns:** Singleton, Simple Factory, Factory Method, Abstract Factory, Builder
 
 ## The problem
 

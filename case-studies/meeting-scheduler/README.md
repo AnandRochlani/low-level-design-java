@@ -2,7 +2,7 @@
 
 > Half-open intervals, so back-to-back meetings do not falsely collide.
 
-**Difficulty** ★★☆ · **10 files** · **15 types** · compiles and runs on JDK 25
+**Difficulty** ★★☆ · **10 files** · **15 types** · compiles and runs on JDK 25 · **Patterns:** Value Object
 
 ## The problem
 

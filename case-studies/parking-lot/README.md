@@ -2,7 +2,7 @@
 
 > The classic opener. Two strategies swapped at runtime, and a lot that can actually fill up.
 
-**Difficulty** ★★☆ · **18 files** · **17 types** · compiles and runs on JDK 25
+**Difficulty** ★★☆ · **18 files** · **17 types** · compiles and runs on JDK 25 · **Patterns:** Strategy
 
 ## The problem
 

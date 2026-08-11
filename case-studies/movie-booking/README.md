@@ -2,7 +2,7 @@
 
 > The concurrency one. 50 threads race for seat A5; exactly one wins.
 
-**Difficulty** ★★★ · **9 files** · **8 types** · compiles and runs on JDK 25
+**Difficulty** ★★★ · **9 files** · **8 types** · compiles and runs on JDK 25 · **Patterns:** State
 
 ## The problem
 
@@ -85,7 +85,7 @@ java -cp out Main
 == 2. 50 threads race for seat A5 ==
   threads that tried : 50
   holds granted      : 1
-  lock holder        : user-0
+  lock holder        : user-1
 == 3. the loser cannot pay ==
   someone else pays for A5? false -> EXPIRED
 == 4. hold expires after 5 minutes ==

@@ -2,7 +2,7 @@
 
 > An event bus where reputation and badges are listeners, not `if` statements in the vote handler.
 
-**Difficulty** ★★☆ · **10 files** · **20 types** · compiles and runs on JDK 25
+**Difficulty** ★★☆ · **10 files** · **20 types** · compiles and runs on JDK 25 · **Patterns:** Observer
 
 ## The problem
 

@@ -2,7 +2,7 @@
 
 > LRU and FIFO behind one policy interface, plus a decorator that adds thread safety.
 
-**Difficulty** ★★☆ · **9 files** · **11 types** · compiles and runs on JDK 25
+**Difficulty** ★★☆ · **9 files** · **11 types** · compiles and runs on JDK 25 · **Patterns:** Strategy, Decorator
 
 ## The problem
 
@@ -112,7 +112,7 @@ SessionCache | capacity=3 | policy=LRU | clock=manual
   zero lines changed in InMemoryKvStore
 == 5. six threads, thirty thousand puts ==
   UNSAFE  no exceptions thrown
-          map=18260  list=17767  index=17497  expected=30000
+          map=16446  list=17476  index=17043  expected=30000
           map == list ? false
   SAFE    no exceptions thrown
           map=30000  list=30000  index=30000  expected=30000

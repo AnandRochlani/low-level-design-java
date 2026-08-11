@@ -2,7 +2,7 @@
 
 > Prices freeze and stock is reserved at checkout — the part most implementations skip.
 
-**Difficulty** ★★★ · **12 files** · **16 types** · compiles and runs on JDK 25
+**Difficulty** ★★★ · **12 files** · **16 types** · compiles and runs on JDK 25 · **Patterns:** State
 
 ## The problem
 

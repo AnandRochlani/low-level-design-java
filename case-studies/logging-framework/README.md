@@ -2,7 +2,7 @@
 
 > Chain of responsibility for levels, appenders for destinations, and no allocation when a level is off.
 
-**Difficulty** ★★★ · **13 files** · **14 types** · compiles and runs on JDK 25
+**Difficulty** ★★★ · **13 files** · **14 types** · compiles and runs on JDK 25 · **Patterns:** Chain of Responsibility, Decorator, Singleton
 
 ## The problem
 

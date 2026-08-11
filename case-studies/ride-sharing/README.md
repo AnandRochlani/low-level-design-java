@@ -2,7 +2,7 @@
 
 > Matching and pricing as two independent strategies over one trip lifecycle.
 
-**Difficulty** ★★★ · **15 files** · **16 types** · compiles and runs on JDK 25
+**Difficulty** ★★★ · **15 files** · **16 types** · compiles and runs on JDK 25 · **Patterns:** Strategy, State
 
 ## The problem
 

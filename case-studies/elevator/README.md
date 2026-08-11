@@ -2,7 +2,7 @@
 
 > Two schedulers over the same car, printed side by side so you can see FCFS lose.
 
-**Difficulty** ★★☆ · **8 files** · **11 types** · compiles and runs on JDK 25
+**Difficulty** ★★☆ · **8 files** · **11 types** · compiles and runs on JDK 25 · **Patterns:** Strategy
 
 ## The problem
 

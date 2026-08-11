@@ -2,7 +2,7 @@
 
 > Four algorithms, one interface, and a broken token bucket kept in for contrast.
 
-**Difficulty** ★★★ · **9 files** · **11 types** · compiles and runs on JDK 25
+**Difficulty** ★★★ · **9 files** · **11 types** · compiles and runs on JDK 25 · **Patterns:** Strategy
 
 ## The problem
 
@@ -121,7 +121,7 @@ java -cp out Main
 
 == 6. 200 threads x 20 requests = 4000 attempts, bucket holds 100 ==
      (clock frozen, so the correct answer is EXACTLY 100)
-  token-bucket (UNSYNCHRONISED)     allowed 433   over by 333   tokens left 0.0
+  token-bucket (UNSYNCHRONISED)     allowed 453   over by 353   tokens left 0.0
   token-bucket                      allowed 100   over by 0   tokens left 0.0
 
   the unsafe number changes every run. that is the whole problem with it.

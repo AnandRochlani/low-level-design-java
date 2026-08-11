@@ -2,7 +2,7 @@
 
 > Cross-branch pickups, add-on charges, and rates that vary by duration.
 
-**Difficulty** ★★☆ · **9 files** · **21 types** · compiles and runs on JDK 25
+**Difficulty** ★★☆ · **9 files** · **21 types** · compiles and runs on JDK 25 · **Patterns:** Strategy, Decorator
 
 ## The problem
 

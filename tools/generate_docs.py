@@ -886,6 +886,63 @@ CATALOG: dict[str, dict] = {
     ),
 }
 
+# Patterns each folder actually demonstrates in code — verified against the sources,
+# not aspirational. A pattern is listed only where it is doing real work.
+PATTERNS: dict[str, list[str]] = {
+    "amazon-shopping": ["State"],
+    "atm": ["State"],
+    "blackjack": ["Strategy"],
+    "car-rental": ["Strategy", "Decorator"],
+    "chess": ["Strategy"],
+    "elevator": ["Strategy"],
+    "food-delivery": ["Strategy", "State"],
+    "hotel-management": ["Value Object"],
+    "kv-store": ["Strategy", "Decorator"],
+    "logging-framework": ["Chain of Responsibility", "Decorator", "Singleton"],
+    "meeting-scheduler": ["Value Object"],
+    "movie-booking": ["State"],
+    "parking-lot": ["Strategy"],
+    "rate-limiter": ["Strategy"],
+    "restaurant": ["State", "Observer", "Strategy"],
+    "ride-sharing": ["Strategy", "State"],
+    "snake-ladder": ["Strategy"],
+    "splitwise": ["Strategy"],
+    "stack-overflow": ["Observer"],
+    "tic-tac-toe": ["Strategy"],
+    "vending-machine": ["State"],
+    "collections-choice": [],
+    "creational-selector": [
+        "Singleton", "Simple Factory", "Factory Method", "Abstract Factory", "Builder",
+    ],
+    "equality-contracts": [],
+    "exceptions-design": [],
+    "immutability": ["Value Object"],
+    "oop-mechanics": [],
+    "patterns-catalog": [
+        "Command", "Template Method", "Facade", "Composite", "Bridge", "Flyweight",
+        "Prototype", "Iterator", "Mediator", "Memento", "Visitor",
+    ],
+    "sealed-types": [],
+    "solid-drill": [],
+}
+
+# Where each pattern is worth reading first, and what it is doing there.
+PATTERN_NOTES: dict[str, str] = {
+    "Strategy": "The workhorse. One decision that varies, lifted behind an interface so the "
+                "caller never branches on it.",
+    "State": "When an object's legal operations change with its own state, and a pile of "
+             "booleans stops being able to express it.",
+    "Observer": "One thing happens; several unrelated things need to react — without the "
+                "publisher knowing any of them exist.",
+    "Decorator": "Add behaviour by wrapping, so the wrapped class stays simple and callers "
+                 "opt in to the cost.",
+    "Chain of Responsibility": "A request walks a chain until something deals with it.",
+    "Singleton": "Genuinely process-global state — and how to keep it testable anyway.",
+    "Value Object": "Not a GoF pattern, but the one that prevents the most bugs here: small "
+                    "immutable types with real equality, so money and date ranges cannot go wrong.",
+}
+
+
 # --------------------------------------------------------------------------
 # Java parsing
 # --------------------------------------------------------------------------
@@ -1163,10 +1220,14 @@ def render_system(slug: str, d: Path, meta: dict, run_status: str, run_output: s
     out.append("")
     out.append(f"> {meta['tagline']}")
     out.append("")
-    out.append(
+    pats = PATTERNS.get(slug, [])
+    header = (
         f"**Difficulty** {stars(meta['stars'])} · **{len(files)} files** · "
         f"**{n_types} types** · compiles and runs on JDK 25"
     )
+    if pats:
+        header += " · **Patterns:** " + ", ".join(pats)
+    out.append(header)
     out.append("")
     out.append("## The problem")
     out.append("")
@@ -1312,6 +1373,7 @@ def main() -> int:
             print(f"  {group}/{slug:22s} {status:14s} {n_types:3d} types")
 
     write_root_readme(rows_cases, rows_concepts)
+    write_patterns_index(rows_cases + rows_concepts)
     print(f"\nwrote {len(rows_cases)} case studies + {len(rows_concepts)} concepts")
     if problems:
         print("\nPROBLEMS:")
@@ -1319,6 +1381,63 @@ def main() -> int:
             print("  - " + p)
         return 1
     return 0
+
+
+def write_patterns_index(rows: list[tuple]) -> None:
+    """Pattern -> the folders where it is actually doing work."""
+    title_of = {slug: title for slug, title, *_ in rows}
+    group_of = {slug: group for slug, _t, _s, _tag, _n, group in rows}
+
+    by_pattern: dict[str, list[str]] = {}
+    for slug, pats in PATTERNS.items():
+        for p in pats:
+            by_pattern.setdefault(p, []).append(slug)
+
+    t = []
+    t.append("# Where each pattern actually appears")
+    t.append("")
+    t.append(
+        "A pattern is listed here only where it is load-bearing — where removing it would force "
+        "the code back into a branch on type. Patterns named but not used are worse than no "
+        "patterns at all, in this repository and in an interview."
+    )
+    t.append("")
+    t.append(
+        "If you are revising, read the **Strategy** and **State** rows first. Between them they "
+        "cover most of what an LLD interview will ask you to reach for."
+    )
+    t.append("")
+
+    ordered = sorted(by_pattern, key=lambda p: (-len(by_pattern[p]), p))
+    for p in ordered:
+        slugs = sorted(by_pattern[p], key=lambda s: title_of.get(s, s))
+        t.append(f"## {p}")
+        t.append("")
+        if p in PATTERN_NOTES:
+            t.append(PATTERN_NOTES[p])
+            t.append("")
+        for s in slugs:
+            grp = group_of.get(s, "case-studies")
+            t.append(f"- [{title_of.get(s, s)}]({'../' + grp}/{s}/)")
+        t.append("")
+
+    t.append("---")
+    t.append("")
+    t.append("## Patterns with no entry above")
+    t.append("")
+    t.append(
+        "Command, Template Method, Facade, Composite, Bridge, Flyweight, Prototype, Iterator, "
+        "Mediator, Memento and Visitor live in [the pattern catalogue](../concepts/patterns-catalog/) "
+        "as compact standalone demos. They come up as follow-up questions rather than as the "
+        "shape of a whole design, so they are not woven into the case studies."
+    )
+    t.append("")
+    t.append(
+        f"*All of these are taught as the fix to a problem you have actually hit in "
+        f"[{COURSE_NAME}]({COURSE_URL}).*"
+    )
+    t.append("")
+    (ROOT / "docs" / "patterns-index.md").write_text("\n".join(t), encoding="utf-8")
 
 
 def write_root_readme(cases: list[tuple], concepts: list[tuple]) -> None:
@@ -1329,6 +1448,13 @@ def write_root_readme(cases: list[tuple], concepts: list[tuple]) -> None:
     t.append(
         "> 21 LLD interview systems and 9 language drills, in plain Java. Every folder compiles, "
         "every folder runs, and every folder prints something that argues for its design."
+    )
+    t.append("")
+    t.append(
+        "![Java](https://img.shields.io/badge/Java-21%2B-orange?logo=openjdk&logoColor=white) "
+        "![Verified on JDK 25](https://img.shields.io/badge/verified%20on-JDK%2025-brightgreen) "
+        "![No dependencies](https://img.shields.io/badge/dependencies-none-blue) "
+        "![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)"
     )
     t.append("")
     t.append(
@@ -1351,12 +1477,40 @@ def write_root_readme(cases: list[tuple], concepts: list[tuple]) -> None:
     t.append("")
     t.append("---")
     t.append("")
-    t.append("## The 21 systems")
+    t.append("## Start here")
     t.append("")
-    t.append("| System | What it is really about | Types |")
-    t.append("|---|---|---|")
+    t.append(
+        "New to this, or short on time before an interview? Read these three, in this order — "
+        "they cover the two abstractions that most LLD questions actually turn on."
+    )
+    t.append("")
+    t.append(
+        "1. **[Vending Machine](case-studies/vending-machine/)** — the smallest system where a "
+        "state machine clearly beats a pile of booleans."
+    )
+    t.append(
+        "2. **[Parking Lot](case-studies/parking-lot/)** — the one you are most likely to be "
+        "asked, and two strategies swapped while it runs."
+    )
+    t.append(
+        "3. **[docs/interview-framework.md](docs/interview-framework.md)** — the 45-minute clock "
+        "and the six questions to open with."
+    )
+    t.append("")
+    t.append("---")
+    t.append("")
+    t.append(f"## The {len(cases)} systems")
+    t.append("")
+    t.append("| System | What it is really about | Patterns | Types |")
+    t.append("|---|---|---|---|")
     for slug, title, st, tag, n, _ in sorted(cases, key=lambda r: (-r[2], r[1])):
-        t.append(f"| [{title}](case-studies/{slug}/) {stars(st)} | {tag} | {n} |")
+        pats = ", ".join(PATTERNS.get(slug, [])) or "—"
+        t.append(f"| [{title}](case-studies/{slug}/) {stars(st)} | {tag} | {pats} | {n} |")
+    t.append("")
+    t.append(
+        "Looking for one pattern in particular? "
+        "[**Where each pattern actually appears**](docs/patterns-index.md)."
+    )
     t.append("")
     t.append("## The 9 drills")
     t.append("")

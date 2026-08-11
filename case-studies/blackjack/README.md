@@ -2,7 +2,7 @@
 
 > The ace problem: one hand, three totals, and why `Card.value() -> int` is wrong.
 
-**Difficulty** ★★☆ · **11 files** · **17 types** · compiles and runs on JDK 25
+**Difficulty** ★★☆ · **11 files** · **17 types** · compiles and runs on JDK 25 · **Patterns:** Strategy
 
 ## The problem
 

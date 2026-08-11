@@ -2,7 +2,7 @@
 
 > The cleanest State machine in the repo — a good first read.
 
-**Difficulty** ★☆☆ · **6 files** · **8 types** · compiles and runs on JDK 25
+**Difficulty** ★☆☆ · **6 files** · **8 types** · compiles and runs on JDK 25 · **Patterns:** State
 
 ## The problem
 

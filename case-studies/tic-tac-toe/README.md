@@ -2,7 +2,7 @@
 
 > Two win-check implementations behind one interface — O(n²) scan vs O(1) counters.
 
-**Difficulty** ★☆☆ · **9 files** · **11 types** · compiles and runs on JDK 25
+**Difficulty** ★☆☆ · **9 files** · **11 types** · compiles and runs on JDK 25 · **Patterns:** Strategy
 
 ## The problem
 

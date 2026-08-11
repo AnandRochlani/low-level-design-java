@@ -2,7 +2,7 @@
 
 > Three split strategies and a settlement pass that minimises transfers.
 
-**Difficulty** ★★☆ · **12 files** · **11 types** · compiles and runs on JDK 25
+**Difficulty** ★★☆ · **12 files** · **11 types** · compiles and runs on JDK 25 · **Patterns:** Strategy
 
 ## The problem
 

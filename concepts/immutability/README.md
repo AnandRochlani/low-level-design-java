@@ -2,7 +2,7 @@
 
 > Two live leaks through a getter, then the fix.
 
-**Difficulty** ★☆☆ · **5 files** · **4 types** · compiles and runs on JDK 25
+**Difficulty** ★☆☆ · **5 files** · **4 types** · compiles and runs on JDK 25 · **Patterns:** Value Object
 
 ## The problem
 
@@ -63,7 +63,7 @@ java -cp out Main
   v2 : [Intro, Chorus]
   v1 unchanged after v2 was built = true
 == 5. why concurrency gets easy ==
-  mutable  : expected 200000 paise, got 109253 paise
+  mutable  : expected 200000 paise, got 80834 paise
   immutable: expected Rs.2000.00, got Rs.2000.00
 ```
 

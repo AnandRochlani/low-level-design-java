@@ -2,7 +2,7 @@
 
 > You reserve a room *type*, not a room number — which is the whole insight.
 
-**Difficulty** ★★☆ · **9 files** · **9 types** · compiles and runs on JDK 25
+**Difficulty** ★★☆ · **9 files** · **9 types** · compiles and runs on JDK 25 · **Patterns:** Value Object
 
 ## The problem
 

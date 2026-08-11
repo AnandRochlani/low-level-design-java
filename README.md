@@ -2,6 +2,8 @@
 
 > 21 LLD interview systems and 9 language drills, in plain Java. Every folder compiles, every folder runs, and every folder prints something that argues for its design.
 
+![Java](https://img.shields.io/badge/Java-21%2B-orange?logo=openjdk&logoColor=white) ![Verified on JDK 25](https://img.shields.io/badge/verified%20on-JDK%2025-brightgreen) ![No dependencies](https://img.shields.io/badge/dependencies-none-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
+
 **302 Java files · 21 systems · 9 drills · no build tool, no dependencies · verified on JDK 25**
 
 Most LLD repositories are class diagrams with the code left as an exercise, or code that has never been run. This one is the opposite: `javac` and `java` on any folder, and the demo walks you through the design decision it exists to make — including the version that gets it wrong, so you can see the difference.
@@ -14,31 +16,43 @@ javac -d out $(find . -name '*.java') && java -cp out Main
 
 ---
 
+## Start here
+
+New to this, or short on time before an interview? Read these three, in this order — they cover the two abstractions that most LLD questions actually turn on.
+
+1. **[Vending Machine](case-studies/vending-machine/)** — the smallest system where a state machine clearly beats a pile of booleans.
+2. **[Parking Lot](case-studies/parking-lot/)** — the one you are most likely to be asked, and two strategies swapped while it runs.
+3. **[docs/interview-framework.md](docs/interview-framework.md)** — the 45-minute clock and the six questions to open with.
+
+---
+
 ## The 21 systems
 
-| System | What it is really about | Types |
-|---|---|---|
-| [Amazon-style Shopping](case-studies/amazon-shopping/) ★★★ | Prices freeze and stock is reserved at checkout — the part most implementations skip. | 16 |
-| [Chess](case-studies/chess/) ★★★ | The if-else pyramid and the polymorphic version, running side by side and disagreeing. | 20 |
-| [Logging Framework](case-studies/logging-framework/) ★★★ | Chain of responsibility for levels, appenders for destinations, and no allocation when a level is off. | 14 |
-| [Movie Ticket Booking](case-studies/movie-booking/) ★★★ | The concurrency one. 50 threads race for seat A5; exactly one wins. | 8 |
-| [Rate Limiter](case-studies/rate-limiter/) ★★★ | Four algorithms, one interface, and a broken token bucket kept in for contrast. | 11 |
-| [Ride Sharing (Uber / Ola)](case-studies/ride-sharing/) ★★★ | Matching and pricing as two independent strategies over one trip lifecycle. | 16 |
-| [ATM](case-studies/atm/) ★★☆ | A state machine with a PIN attempt counter and a dispenser that can run out of notes. | 16 |
-| [Blackjack](case-studies/blackjack/) ★★☆ | The ace problem: one hand, three totals, and why `Card.value() -> int` is wrong. | 17 |
-| [Car Rental](case-studies/car-rental/) ★★☆ | Cross-branch pickups, add-on charges, and rates that vary by duration. | 21 |
-| [Elevator System](case-studies/elevator/) ★★☆ | Two schedulers over the same car, printed side by side so you can see FCFS lose. | 11 |
-| [Food Delivery (Swiggy / Zomato)](case-studies/food-delivery/) ★★☆ | Restaurant search, cart, and partner assignment with a real distance bound. | 14 |
-| [Hotel Management](case-studies/hotel-management/) ★★☆ | You reserve a room *type*, not a room number — which is the whole insight. | 9 |
-| [Key-Value Store with Eviction](case-studies/kv-store/) ★★☆ | LRU and FIFO behind one policy interface, plus a decorator that adds thread safety. | 11 |
-| [Meeting Scheduler](case-studies/meeting-scheduler/) ★★☆ | Half-open intervals, so back-to-back meetings do not falsely collide. | 15 |
-| [Parking Lot](case-studies/parking-lot/) ★★☆ | The classic opener. Two strategies swapped at runtime, and a lot that can actually fill up. | 17 |
-| [Restaurant Management](case-studies/restaurant/) ★★☆ | Table states, order lifecycle, listeners for the kitchen, and split billing. | 22 |
-| [Splitwise](case-studies/splitwise/) ★★☆ | Three split strategies and a settlement pass that minimises transfers. | 11 |
-| [Stack Overflow](case-studies/stack-overflow/) ★★☆ | An event bus where reputation and badges are listeners, not `if` statements in the vote handler. | 20 |
-| [Snake and Ladder](case-studies/snake-ladder/) ★☆☆ | A tiny board game whose only real design decision is making the dice injectable. | 9 |
-| [Tic Tac Toe](case-studies/tic-tac-toe/) ★☆☆ | Two win-check implementations behind one interface — O(n²) scan vs O(1) counters. | 11 |
-| [Vending Machine](case-studies/vending-machine/) ★☆☆ | The cleanest State machine in the repo — a good first read. | 8 |
+| System | What it is really about | Patterns | Types |
+|---|---|---|---|
+| [Amazon-style Shopping](case-studies/amazon-shopping/) ★★★ | Prices freeze and stock is reserved at checkout — the part most implementations skip. | State | 16 |
+| [Chess](case-studies/chess/) ★★★ | The if-else pyramid and the polymorphic version, running side by side and disagreeing. | Strategy | 20 |
+| [Logging Framework](case-studies/logging-framework/) ★★★ | Chain of responsibility for levels, appenders for destinations, and no allocation when a level is off. | Chain of Responsibility, Decorator, Singleton | 14 |
+| [Movie Ticket Booking](case-studies/movie-booking/) ★★★ | The concurrency one. 50 threads race for seat A5; exactly one wins. | State | 8 |
+| [Rate Limiter](case-studies/rate-limiter/) ★★★ | Four algorithms, one interface, and a broken token bucket kept in for contrast. | Strategy | 11 |
+| [Ride Sharing (Uber / Ola)](case-studies/ride-sharing/) ★★★ | Matching and pricing as two independent strategies over one trip lifecycle. | Strategy, State | 16 |
+| [ATM](case-studies/atm/) ★★☆ | A state machine with a PIN attempt counter and a dispenser that can run out of notes. | State | 16 |
+| [Blackjack](case-studies/blackjack/) ★★☆ | The ace problem: one hand, three totals, and why `Card.value() -> int` is wrong. | Strategy | 17 |
+| [Car Rental](case-studies/car-rental/) ★★☆ | Cross-branch pickups, add-on charges, and rates that vary by duration. | Strategy, Decorator | 21 |
+| [Elevator System](case-studies/elevator/) ★★☆ | Two schedulers over the same car, printed side by side so you can see FCFS lose. | Strategy | 11 |
+| [Food Delivery (Swiggy / Zomato)](case-studies/food-delivery/) ★★☆ | Restaurant search, cart, and partner assignment with a real distance bound. | Strategy, State | 14 |
+| [Hotel Management](case-studies/hotel-management/) ★★☆ | You reserve a room *type*, not a room number — which is the whole insight. | Value Object | 9 |
+| [Key-Value Store with Eviction](case-studies/kv-store/) ★★☆ | LRU and FIFO behind one policy interface, plus a decorator that adds thread safety. | Strategy, Decorator | 11 |
+| [Meeting Scheduler](case-studies/meeting-scheduler/) ★★☆ | Half-open intervals, so back-to-back meetings do not falsely collide. | Value Object | 15 |
+| [Parking Lot](case-studies/parking-lot/) ★★☆ | The classic opener. Two strategies swapped at runtime, and a lot that can actually fill up. | Strategy | 17 |
+| [Restaurant Management](case-studies/restaurant/) ★★☆ | Table states, order lifecycle, listeners for the kitchen, and split billing. | State, Observer, Strategy | 22 |
+| [Splitwise](case-studies/splitwise/) ★★☆ | Three split strategies and a settlement pass that minimises transfers. | Strategy | 11 |
+| [Stack Overflow](case-studies/stack-overflow/) ★★☆ | An event bus where reputation and badges are listeners, not `if` statements in the vote handler. | Observer | 20 |
+| [Snake and Ladder](case-studies/snake-ladder/) ★☆☆ | A tiny board game whose only real design decision is making the dice injectable. | Strategy | 9 |
+| [Tic Tac Toe](case-studies/tic-tac-toe/) ★☆☆ | Two win-check implementations behind one interface — O(n²) scan vs O(1) counters. | Strategy | 11 |
+| [Vending Machine](case-studies/vending-machine/) ★☆☆ | The cleanest State machine in the repo — a good first read. | State | 8 |
+
+Looking for one pattern in particular? [**Where each pattern actually appears**](docs/patterns-index.md).
 
 ## The 9 drills
 

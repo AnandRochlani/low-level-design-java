@@ -2,7 +2,7 @@
 
 > The remaining GoF patterns as compact, runnable demos.
 
-**Difficulty** ★★☆ · **5 files** · **41 types** · compiles and runs on JDK 25
+**Difficulty** ★★☆ · **5 files** · **41 types** · compiles and runs on JDK 25 · **Patterns:** Command, Template Method, Facade, Composite, Bridge, Flyweight, Prototype, Iterator, Mediator, Memento, Visitor
 
 ## The problem
 

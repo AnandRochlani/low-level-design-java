@@ -2,7 +2,7 @@
 
 > A tiny board game whose only real design decision is making the dice injectable.
 
-**Difficulty** ★☆☆ · **9 files** · **9 types** · compiles and runs on JDK 25
+**Difficulty** ★☆☆ · **9 files** · **9 types** · compiles and runs on JDK 25 · **Patterns:** Strategy
 
 ## The problem
 

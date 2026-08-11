@@ -2,7 +2,7 @@
 
 > Table states, order lifecycle, listeners for the kitchen, and split billing.
 
-**Difficulty** ★★☆ · **10 files** · **22 types** · compiles and runs on JDK 25
+**Difficulty** ★★☆ · **10 files** · **22 types** · compiles and runs on JDK 25 · **Patterns:** State, Observer, Strategy
 
 ## The problem
 

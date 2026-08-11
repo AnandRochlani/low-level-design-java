@@ -2,7 +2,7 @@
 
 > Restaurant search, cart, and partner assignment with a real distance bound.
 
-**Difficulty** ★★☆ · **12 files** · **14 types** · compiles and runs on JDK 25
+**Difficulty** ★★☆ · **12 files** · **14 types** · compiles and runs on JDK 25 · **Patterns:** Strategy, State
 
 ## The problem
 

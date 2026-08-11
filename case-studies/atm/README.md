@@ -2,7 +2,7 @@
 
 > A state machine with a PIN attempt counter and a dispenser that can run out of notes.
 
-**Difficulty** ★★☆ · **9 files** · **16 types** · compiles and runs on JDK 25
+**Difficulty** ★★☆ · **9 files** · **16 types** · compiles and runs on JDK 25 · **Patterns:** State
 
 ## The problem
 

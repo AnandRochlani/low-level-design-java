@@ -2,7 +2,7 @@
 
 > The if-else pyramid and the polymorphic version, running side by side and disagreeing.
 
-**Difficulty** ★★★ · **21 files** · **20 types** · compiles and runs on JDK 25
+**Difficulty** ★★★ · **21 files** · **20 types** · compiles and runs on JDK 25 · **Patterns:** Strategy
 
 ## The problem
 
