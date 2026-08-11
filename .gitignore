@@ -1,0 +1,20 @@
+# Compiled output — every folder here is built with plain `javac -d out`
+*.class
+out/
+bin/
+target/
+build/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# Python bytecode from tools/
+__pycache__/
+*.pyc
+
+# Log files written by the logging-framework demo when run in place
+out-*.log
