@@ -111,8 +111,8 @@ SessionCache | capacity=3 | policy=LRU | clock=manual
   get(u:bravo)   = "Bilal"   <- BRAVO survived
   zero lines changed in InMemoryKvStore
 == 5. six threads, thirty thousand puts ==
-  UNSAFE  no exceptions thrown
-          map=16446  list=17476  index=17043  expected=30000
+  UNSAFE  1 thread(s) threw, first = java.lang.ClassCastException: class java.util.HashMap$Node cannot be cast to class java.util.HashMap$TreeNode (java.util.HashMap$Node and java.util.HashMap$TreeNode are in module java.base of loader 'bootstrap')
+          map=16290  list=17267  index=16736  expected=30000
           map == list ? false
   SAFE    no exceptions thrown
           map=30000  list=30000  index=30000  expected=30000
@@ -123,4 +123,4 @@ SessionCache | capacity=3 | policy=LRU | clock=manual
 
 ---
 
-*Part of [Low-Level Design in Java](../../README.md). Each system here is built step by step — requirements, class diagram, then code — in [Low-Level Design in Java: OOP, SOLID & 11 Design Patterns](https://www.udemy.com/course/low-level-design-java-lld-interview/?referralCode=94FF32AECCB2C9E278E9).*
+*Part of [Low-Level Design in Java](../../README.md). Each system here is built step by step — requirements, class diagram, then code — in [Low-Level Design in Java: OOP, SOLID & 11 Design Patterns](https://www.udemy.com/course/low-level-design-java-lld-interview/?referralCode=94FF32AECCB2C9E278E9). For the distributed-systems half of the interview, see [System Design Fundamentals for Interviews](https://www.udemy.com/course/system-design-fundamental/?referralCode=4D123B9F202E6D906A73).*

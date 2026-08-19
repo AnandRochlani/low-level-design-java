@@ -6,6 +6,8 @@
 
 **302 Java files · 21 systems · 9 drills · no build tool, no dependencies · verified on JDK 25**
 
+Companion courses: **[Low-Level Design in Java: OOP, SOLID & 11 Design Patterns](https://www.udemy.com/course/low-level-design-java-lld-interview/?referralCode=94FF32AECCB2C9E278E9)** (low-level design — this repo) and **[System Design Fundamentals for Interviews](https://www.udemy.com/course/system-design-fundamental/?referralCode=4D123B9F202E6D906A73)** (high-level / distributed system design).
+
 Most LLD repositories are class diagrams with the code left as an exercise, or code that has never been run. This one is the opposite: `javac` and `java` on any folder, and the demo walks you through the design decision it exists to make — including the version that gets it wrong, so you can see the difference.
 
 ```bash
@@ -102,11 +104,13 @@ python3 tools/generate_docs.py
 
 The diagrams are parsed out of the `.java` files and the terminal output is captured by actually running each demo, so neither can drift from the code.
 
-## The course
+## The courses
 
 I teach this material in **[Low-Level Design in Java: OOP, SOLID & 11 Design Patterns](https://www.udemy.com/course/low-level-design-java-lld-interview/?referralCode=94FF32AECCB2C9E278E9)** — the four pillars, the five SOLID principles, eleven design patterns, and four of these systems (Parking Lot, Library, Elevator, Chess) built from a blank page on camera: requirements first, then the diagram, then the code, with the wrong version written first so the fix has something to fix.
 
 This repository is deliberately larger than the course and stands entirely on its own — clone it, run it, and never buy anything. The course is for people who want the reasoning narrated rather than reconstructed from source. There are also free written walkthroughs at [anandrochlani.com](https://anandrochlani.com).
+
+LLD is one half of the design interview. The other half — scaling, storage, caching, queues, consistency and the back-of-the-envelope numbers behind them — is **[System Design Fundamentals for Interviews](https://www.udemy.com/course/system-design-fundamental/?referralCode=4D123B9F202E6D906A73)**. Take them together if you are preparing end to end; either one stands on its own.
 
 ## Licence
 

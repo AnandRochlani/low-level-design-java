@@ -34,6 +34,13 @@ COURSE_URL = (
     "?referralCode=94FF32AECCB2C9E278E9"
 )
 COURSE_NAME = "Low-Level Design in Java: OOP, SOLID & 11 Design Patterns"
+
+HLD_COURSE_URL = (
+    "https://www.udemy.com/course/system-design-fundamental/"
+    "?referralCode=4D123B9F202E6D906A73"
+)
+HLD_COURSE_NAME = "System Design Fundamentals for Interviews"
+
 SITE_URL = "https://anandrochlani.com"
 
 # Classes that are demo drivers, not part of the design under discussion.
@@ -1203,7 +1210,9 @@ def cta(slug: str) -> str:
         "---\n\n"
         f"*Part of [Low-Level Design in Java](../../README.md). "
         f"Each system here is built step by step — requirements, class diagram, then code — in "
-        f"[{COURSE_NAME}]({COURSE_URL}).*\n"
+        f"[{COURSE_NAME}]({COURSE_URL}). "
+        f"For the distributed-systems half of the interview, see "
+        f"[{HLD_COURSE_NAME}]({HLD_COURSE_URL}).*\n"
     )
 
 
@@ -1434,7 +1443,8 @@ def write_patterns_index(rows: list[tuple]) -> None:
     t.append("")
     t.append(
         f"*All of these are taught as the fix to a problem you have actually hit in "
-        f"[{COURSE_NAME}]({COURSE_URL}).*"
+        f"[{COURSE_NAME}]({COURSE_URL}). The distributed-systems counterpart is "
+        f"[{HLD_COURSE_NAME}]({HLD_COURSE_URL}).*"
     )
     t.append("")
     (ROOT / "docs" / "patterns-index.md").write_text("\n".join(t), encoding="utf-8")
@@ -1460,6 +1470,11 @@ def write_root_readme(cases: list[tuple], concepts: list[tuple]) -> None:
     t.append(
         f"**{total_files} Java files · {len(cases)} systems · {len(concepts)} drills · "
         "no build tool, no dependencies · verified on JDK 25**"
+    )
+    t.append("")
+    t.append(
+        f"Companion courses: **[{COURSE_NAME}]({COURSE_URL})** (low-level design — this repo) "
+        f"and **[{HLD_COURSE_NAME}]({HLD_COURSE_URL})** (high-level / distributed system design)."
     )
     t.append("")
     t.append(
@@ -1577,7 +1592,7 @@ def write_root_readme(cases: list[tuple], concepts: list[tuple]) -> None:
         "actually running each demo, so neither can drift from the code."
     )
     t.append("")
-    t.append("## The course")
+    t.append("## The courses")
     t.append("")
     t.append(
         f"I teach this material in **[{COURSE_NAME}]({COURSE_URL})** — the four pillars, the five "
@@ -1591,6 +1606,13 @@ def write_root_readme(cases: list[tuple], concepts: list[tuple]) -> None:
         "clone it, run it, and never buy anything. The course is for people who want the reasoning "
         "narrated rather than reconstructed from source. There are also free written walkthroughs "
         f"at [{SITE_URL.replace('https://', '')}]({SITE_URL})."
+    )
+    t.append("")
+    t.append(
+        f"LLD is one half of the design interview. The other half — scaling, storage, caching, "
+        f"queues, consistency and the back-of-the-envelope numbers behind them — is "
+        f"**[{HLD_COURSE_NAME}]({HLD_COURSE_URL})**. Take them together if you are preparing "
+        f"end to end; either one stands on its own."
     )
     t.append("")
     t.append("## Licence")

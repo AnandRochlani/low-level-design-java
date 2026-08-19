@@ -136,4 +136,4 @@ A request walks a chain until something deals with it.
 
 Command, Template Method, Facade, Composite, Bridge, Flyweight, Prototype, Iterator, Mediator, Memento and Visitor live in [the pattern catalogue](../concepts/patterns-catalog/) as compact standalone demos. They come up as follow-up questions rather than as the shape of a whole design, so they are not woven into the case studies.
 
-*All of these are taught as the fix to a problem you have actually hit in [Low-Level Design in Java: OOP, SOLID & 11 Design Patterns](https://www.udemy.com/course/low-level-design-java-lld-interview/?referralCode=94FF32AECCB2C9E278E9).*
+*All of these are taught as the fix to a problem you have actually hit in [Low-Level Design in Java: OOP, SOLID & 11 Design Patterns](https://www.udemy.com/course/low-level-design-java-lld-interview/?referralCode=94FF32AECCB2C9E278E9). The distributed-systems counterpart is [System Design Fundamentals for Interviews](https://www.udemy.com/course/system-design-fundamental/?referralCode=4D123B9F202E6D906A73).*
